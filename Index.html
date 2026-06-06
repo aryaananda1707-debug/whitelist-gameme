@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Game Koleksi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #121214;
+            color: #e1e1e6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #00adb5;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .summary-box {
+            background: #1a1a1e;
+            border-left: 5px solid #00adb5;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        .summary-box h3 {
+            color: #00adb5;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .summary-box p {
+            font-size: 14px;
+            color: #a8a8b3;
+            line-height: 1.5;
+        }
+        .total-highlight {
+            color: #ffb86c;
+            font-weight: bold;
+        }
+        .category-title {
+            font-size: 18px;
+            color: #ff79c6;
+            margin: 20px 0 10px 0;
+            border-bottom: 2px solid #282a36;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-title.free {
+            color: #50fa7b;
+        }
+        ul {
+            list-style: none;
+        }
+        li {
+            background: #1a1a1e;
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        li:hover {
+            background: #222226;
+        }
+        .game-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-grow: 1;
+        }
+        /* Mengatur style link agar teks game tetap rapi */
+        .game-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #ffffff;
+            transition: color 0.2s;
+        }
+        /* Memberikan efek warna saat nama game disentuh/di-hover */
+        .paid-list .game-link:hover {
+            color: #ff79c6;
+        }
+        .free-list .game-link:hover {
+            color: #50fa7b;
+        }
+        .status-box {
+            width: 28px;
+            height: 28px;
+            background: #282a36;
+            border: 1px solid #44475a;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        .status-box:hover {
+            background: #343746;
+            border-color: #00adb5;
+        }
+        .game-size {
+            background: #282a36;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #bd93f9;
+            font-weight: bold;
+        }
+        .nested-list {
+            margin-left: 15px;
+            margin-top: 5px;
+            border-left: 2px solid #282a36;
+            padding-left: 10px;
+        }
+        .nested-item {
+            background: transparent;
+            padding: 6px 0;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Daftar Game</h1>
+
+    <div class="summary-box">
+        <h3>📊 Total Penyimpanan</h3>
+        <p>Total Size Berbayar: <span class="total-highlight">45.41 GB</span></p>
+        <p>Total Size Gratis: <span class="total-highlight">10.00 GB</span></p>
+        <p style="margin-top: 5px; border-top: 1px solid #282a36; padding-top: 5px;">
+            <strong>Total Keseluruhan: <span style="color: #50fa7b; font-size: 16px;">55.41 GB</span></strong>
+        </p>
+    </div>
+
+    <div class="category-title">💰 PAID GAMES <span>(Berbayar)</span></div>
+    <ul class="paid-list">
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Brawlhalla" target="_blank" class="game-link">Brawlhalla</a>
+            </div>
+            <span class="game-size">1.4 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Bright+Memory" target="_blank" class="game-link">Bright Memory</a>
+            </div>
+            <span class="game-size">2.36 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Dead+Cells" target="_blank" class="game-link">Dead Cells</a>
+            </div>
+            <span class="game-size">1.83 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=El+Hijo" target="_blank" class="game-link">El Hijo: A Wild West Tale</a>
+            </div>
+            <span class="game-size">1.3 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Fate+EXTELLA+LINK" target="_blank" class="game-link">Fate/EXTELLA LINK</a>
+            </div>
+            <span class="game-size">2.5 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Fate+EXTELLA+The+Umbral+Star" target="_blank" class="game-link">Fate/EXTELLA: The Umbral Star</a>
+            </div>
+            <span class="game-size">1.7 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Silksong" target="_blank" class="game-link">Hollow Knight: Silksong</a>
+            </div>
+            <span class="game-size">2.85 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://apkvision.org/?s=Human+Fall+Flat" target="_blank" class="game-link">Human: Fall Flat</a>
+            </div>
+            <span class="game-size">750 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Huntdown" target="_blank" class="game-link">Huntdown</a>
+            </div>
+            <span class="game-size">429 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Lara+Croft" target="_blank" class="game-link">Lara Croft</a>
+            </div>
+            <span class="game-size">4.3 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Monster+Hunter+Stories" target="_blank" class="game-link">Monster Hunter Stories</a>
+            </div>
+            <span class="game-size">1.7 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=OMORI" target="_blank" class="game-link">OMORI</a>
+            </div>
+            <span class="game-size">1.2 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Pine+A+Story+of+Loss" target="_blank" class="game-link">Pine: A Story of Loss</a>
+            </div>
+            <span class="game-size">981 MB</span>
+        </li>
+        
+        <li style="display: block; height: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="https://apkvision.org/?s=Poppy+Playtime" target="_blank" class="game-link">Poppy Playtime (All Chapters)</a>
+                <span class="game-size" style="background:#ff5555; color:#fff;">Multi</span>
+            </div>
+            <div class="nested-list">
+                <div class="nested-item">
+                    <div class="game-info">
+                        <div class="status-box" onclick="toggleStatus(this)"></div>
+                        <a href="https://apkvision.org/?s=Poppy+Playtime+Chapter+1" target="_blank" class="game-link" style="font-size:13px; font-weight:normal;">Chapter 1</a>
+                    </div>
+                    <span class="game-size">600 MB</span>
+                </div>
+                <div class="nested-item">
+                    <div class="game-info">
+                        <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                        <a href="https://apkvision.org/?s=Poppy+Playtime+Chapter+2" target="_blank" class="game-link" style="font-size:13px; font-weight:normal;">Chapter 2</a>
+                    </div>
+                    <span class="game-size">1.1 GB</span>
+                </div>
+                <div class="nested-item">
+                    <div class="game-info">
+                        <div class="status-box" onclick="toggleStatus(this)"></div>
+                        <a href="https://apkvision.org/?s=Poppy+Playtime+Chapter+3" target="_blank" class="game-link" style="font-size:13px; font-weight:normal;">Chapter 3</a>
+                    </div>
+                    <span class="game-size">2.1 GB</span>
+                </div>
+                <div class="nested-item">
+                    <div class="game-info">
+                        <div class="status-box" onclick="toggleStatus(this)"></div>
+                        <a href="https://apkvision.org/?s=Poppy+Playtime+Chapter+4" target="_blank" class="game-link" style="font-size:13px; font-weight:normal;">Chapter 4</a>
+                    </div>
+                    <span class="game-size">1.8 GB</span>
+                </div>
+            </div>
+        </li>
+
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=River+City+Girls" target="_blank" class="game-link">River City Girls</a>
+            </div>
+            <span class="game-size">1.48 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=River+City+Girls+2" target="_blank" class="game-link">River City Girls 2</a>
+            </div>
+            <span class="game-size">2.08 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=SaGa+Scarlet+Grace" target="_blank" class="game-link">SaGa Scarlet Grace: Ambitions</a>
+            </div>
+            <span class="game-size">1.9 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://apkvision.org/?s=Sea+of+Stars" target="_blank" class="game-link">Sea of Stars</a>
+            </div>
+            <span class="game-size">2.77 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Shotgun+King" target="_blank" class="game-link">Shotgun King: The Final Checkmate</a>
+            </div>
+            <span class="game-size">181 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Snufkin" target="_blank" class="game-link">Snufkin: Melody of Moominvalley</a>
+            </div>
+            <span class="game-size">764 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Streets+of+Rage+4" target="_blank" class="game-link">Streets of Rage 4</a>
+            </div>
+            <span class="game-size">2.0 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=The+Walking+Dead" target="_blank" class="game-link">The Walking Dead: Season One</a>
+            </div>
+            <span class="game-size">1.75 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://apkvision.org/?s=Ugly" target="_blank" class="game-link">Ugly</a>
+            </div>
+            <span class="game-size">500 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://apkvision.org/?s=Pizza+Tower" target="_blank" class="game-link">Pizza Tower <small style="color:#a8a8b3;">(Port/PC)</small></a>
+            </div>
+            <span class="game-size">334 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Project+Zomboid" target="_blank" class="game-link">Project Zomboid <small style="color:#a8a8b3;">(PC)</small></a>
+            </div>
+            <span class="game-size">2.65 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://apkvision.org/?s=Road+Redemption" target="_blank" class="game-link">Road Redemption <small style="color:#a8a8b3;">(PC)</small></a>
+            </div>
+            <span class="game-size">1.2 GB</span>
+        </li>
+    </ul>
+
+    <div class="category-title free">🍃 FREE GAMES <span>(Gratis)</span></div>
+    <ul class="free-list">
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Among+Us&c=apps" target="_blank" class="game-link">Among Us</a>
+            </div>
+            <span class="game-size">631 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Battleheart+Legacy&c=apps" target="_blank" class="game-link">Battleheart Legacy</a>
+            </div>
+            <span class="game-size">500 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Call+of+Duty+Strike+Team&c=apps" target="_blank" class="game-link">Call of Duty: Strike Team</a>
+            </div>
+            <span class="game-size">1.2 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=FIFA+16+Mobile&c=apps" target="_blank" class="game-link">Value / FIFA 16 Mobile</a>
+            </div>
+            <span class="game-size">1.5 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Friday+Night+Funkin&c=apps" target="_blank" class="game-link">Friday Night Funkin' (FNF)</a>
+            </div>
+            <span class="game-size">723 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Harvest+Moon+Home+Sweet+Home&c=apps" target="_blank" class="game-link">Harvest Moon: Home Sweet Home</a>
+            </div>
+            <span class="game-size">1.0 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Hoop+Land&c=apps" target="_blank" class="game-link">Hoop Land</a>
+            </div>
+            <span class="game-size">74 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=NOVA+3&c=apps" target="_blank" class="game-link">N.O.V.A. 3: Alliance</a>
+            </div>
+            <span class="game-size">1.5 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://play.google.com/store/search?q=Rumble+Club&c=apps" target="_blank" class="game-link">Rumble Club</a>
+            </div>
+            <span class="game-size">350 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=School+Hero&c=apps" target="_blank" class="game-link">School Hero</a>
+            </div>
+            <span class="game-size">145 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)"></div>
+                <a href="https://play.google.com/store/search?q=Stumble+Guys&c=apps" target="_blank" class="game-link">Stumble Guys</a>
+            </div>
+            <span class="game-size">1.35 GB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://play.google.com/store/search?q=The+Baby+in+Yellow&c=apps" target="_blank" class="game-link">The Baby in Yellow</a>
+            </div>
+            <span class="game-size">432 MB</span>
+        </li>
+        <li>
+            <div class="game-info">
+                <div class="status-box" onclick="toggleStatus(this)">✅</div>
+                <a href="https://play.google.com/store/search?q=The+Exit+8&c=apps" target="_blank" class="game-link">The Exit 8</a>
+            </div>
+            <span class="game-size">400 MB</span>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function toggleStatus(element) {
+        if (element.innerText === "") {
+            element.innerText = "✅";
+        } else 
